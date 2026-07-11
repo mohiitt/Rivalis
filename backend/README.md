@@ -5,7 +5,7 @@ Python LangGraph agent swarm for competitive intelligence.
 ## Setup
 
 ```bash
-cd ccie
+# From repo root
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -14,20 +14,21 @@ pip install -r requirements.txt
 ## Run tests
 
 ```bash
-cd ccie
+# From repo root
 WEAVE_DISABLED=1 ENV=test pytest backend/tests -v
 ```
 
 Optional live LLM test (requires `OPENAI_API_KEY`):
 
 ```bash
+# From repo root
 INTEGRATION=1 OPENAI_API_KEY=sk-... WEAVE_DISABLED=1 pytest backend/tests/test_llm_client.py::test_classify_company_live_llm -v
 ```
 
 ## Real tools (B2 — evaluate agents with live data)
 
 ```bash
-cd ccie/backend
+cd backend
 source ../.venv/bin/activate
 ENV=prod USE_MOCK_TOOLS=0 \
   TAVILY_API_KEY=tvly-... \
@@ -39,6 +40,7 @@ Then run the playground and try **Analyze Stripe**. News Scout and Product Track
 Optional live tool smoke test:
 
 ```bash
+# From repo root
 INTEGRATION=1 TAVILY_API_KEY=tvly-... ENV=prod USE_MOCK_TOOLS=0 \
   WEAVE_DISABLED=1 pytest backend/tests/test_tools_prod.py::test_web_search_live_tavily -v
 ```
@@ -48,20 +50,19 @@ INTEGRATION=1 TAVILY_API_KEY=tvly-... ENV=prod USE_MOCK_TOOLS=0 \
 From repo root:
 
 ```bash
-cd ccie/backend
-source ../.venv/bin/activate
-WEAVE_DISABLED=1 uvicorn main:app --reload --port 8000
-```
-
-If you're already in `ccie/`:
-
-```bash
 cd backend
 source ../.venv/bin/activate
 WEAVE_DISABLED=1 uvicorn main:app --reload --port 8000
 ```
 
-**Important:** run uvicorn from `ccie/backend/` (where `main.py` lives). Running it from `ccie/` will fail with `Could not import module "main"`.
+If you're already in `backend/`:
+
+```bash
+source ../.venv/bin/activate
+WEAVE_DISABLED=1 uvicorn main:app --reload --port 8000
+```
+
+**Important:** run uvicorn from `backend/` (where `main.py` lives). Running it from the repo root will fail with `Could not import module "main"`.
 
 Health check: `GET http://localhost:8000/health`  
 CopilotKit endpoint: `POST http://localhost:8000/api/copilotkit`
@@ -69,7 +70,7 @@ CopilotKit endpoint: `POST http://localhost:8000/api/copilotkit`
 ## Redis (optional)
 
 ```bash
-cd ccie
+# From repo root
 docker compose up -d
 ```
 
@@ -99,7 +100,7 @@ Integrated per `observability/INTEGRATION.md`:
 - **`wrap_graph_for_observability()`** wraps the compiled graph
 - **Post-run scoring** in `landscape_synthesis_node` (works with CopilotKit AG-UI streaming)
 
-Enable in `ccie/.env`:
+Enable in the repo-root `.env`:
 
 ```bash
 WANDB_API_KEY=...
@@ -110,7 +111,7 @@ CCIE_AUTO_SCORE=1
 Manual traced run:
 
 ```bash
-cd ccie/backend
+cd backend
 python -m observability.trace_runner --scenario stripe --score --apply-scorers
 ```
 
