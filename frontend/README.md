@@ -19,7 +19,7 @@ Stack: Next.js (App Router) + CopilotKit (`useCoAgent`) + React Three Fiber + dr
 ## Run
 
 ```bash
-cd ccie/frontend
+cd frontend
 npm install
 npm run dev            # http://localhost:3000
 # if the playground is on 3000:
@@ -30,7 +30,7 @@ The frontend renders only live agent state, so start the backend first.
 
 ### With live agents
 
-Start the backend first (from `ccie/backend`):
+Start the backend first (from `backend`):
 
 ```bash
 WEAVE_DISABLED=1 uvicorn main:app --reload --port 8000
