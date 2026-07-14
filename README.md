@@ -225,6 +225,14 @@ Study multi-agent systems, responsible AI, agent observability, and AI-assisted 
 | Live Public Data           | Tavily web search     |
 | Visualization              | React + 3D rendering  |
 
+## Backend Smoke Test
+
+From the repository root, run this lightweight syntax check before the full test suite. It requires no external services.
+
+```bash
+python3 -m py_compile backend/simulation/schemas.py backend/simulation/scoring.py backend/simulation/engine.py
+```
+
 ---
 
 ## What Makes Rivalis Different?
